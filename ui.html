@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>尖塔梗大王 · 卡牌表情包</title>
+<style>
+:root{--bg:#f6f1e6;--ink:#24261f;--red:#b33420;--line:#d3c9b5;--sub:#716b5f;--serif:"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 "PingFang SC","Microsoft Yahei",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,select{background:transparent;cursor:pointer;border:1px solid #bcb19e;border-radius:7px;padding:8px 13px;font-weight:550;transition:.15s}button:hover,select:hover{color:var(--red);border-color:var(--red)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #d48c48;outline-offset:2px}button:disabled{opacity:.45;cursor:default}main{max-width:1400px;margin:auto;padding:22px clamp(16px,3.4vw,52px)}header,.row,.tabs,.actions,.tools,.modes,.brand,.tag{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{padding-bottom:16px;border-bottom:2px solid #302f28}.brand{gap:13px}h1,h2,p{margin:0}h1{font:900 29px var(--serif);letter-spacing:2px}.logo{width:43px;height:43px}.caption{padding-left:15px;border-left:1px solid #cfc6b5;color:var(--sub);font-size:14px}.tag{gap:7px}.tag:before{content:"";background:#648361;width:8px;height:8px;border-radius:50%}small,.muted{font-size:13px;color:var(--sub)}.board{display:grid;grid-template-columns:minmax(350px,36fr) minmax(0,64fr);gap:clamp(20px,3vw,46px);align-items:start;margin-top:25px}
+h2{font:900 22px var(--serif)}.step{font:italic 700 19px Georgia;color:var(--red);margin-right:8px}.tabs{flex-wrap:wrap;gap:6px;margin:14px 0 10px}.tabs button{padding:4px 10px;border-radius:28px;font-size:13px}.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea,input{display:block;width:100%;border-radius:9px;border:1px solid #c7bca9;padding:12px 14px;background:#fffef9;font:inherit}textarea{resize:vertical;font-size:17px;line-height:1.7;min-height:105px}.modes{margin:11px 0 7px}.modes select{flex:1;min-width:0}.primary{background:var(--red);color:white;border-color:var(--red);padding:10px 20px;font-weight:650}.primary:hover{background:#922713;color:white}.modes .primary{flex:1.25}.section{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.bare{border:0;padding:4px;color:var(--red)}#line{font:900 23px/1.58 var(--serif);margin:14px 0;overflow-wrap:anywhere}#line span{display:inline-block}#hand,.results{display:flex;gap:7px;flex-wrap:wrap}#hand button,.results button{background:#fffaf0;padding:6px 10px;display:flex;align-items:center;gap:7px}#hand button.sel{border-color:var(--red);color:var(--red);background:#fae6d8}#hand i{font:12px Georgia;color:#857764}#hand b{font:12px Georgia;color:#a04432}.actions{margin-top:12px;gap:8px;flex-wrap:wrap}.actions button{font-size:14px;padding:6px 12px}#edit button{padding:4px 9px}#note{margin:10px 0 0;font-size:13px;color:#7a5139;min-height:22px}.pane{background:#14141c;color:#f7eed7;border-radius:15px;overflow:hidden;box-shadow:0 6px 0 #36292418}.pane>.row{padding:13px 19px;flex-wrap:wrap;border-bottom:1px solid #36353c}.pane h2{font-weight:600;letter-spacing:1px;font-size:16px}.pane select,.pane button{font-size:14px;color:#f7edd8;border-color:#575359;padding:7px 12px}.pane select{background:#22222b}.pane button:hover{border-color:#ffe3a0;color:#ffe3a0}.pane .save{background:#ffe29a;color:#382217;border-color:#ffe29a}.pane .save:hover{background:#ffda76;color:#382217}.pane small{color:#c1bba9}.pane .bottom{border-top:1px solid #36353c;border-bottom:none}.tools{gap:8px;flex-wrap:wrap}#preview{position:relative;display:flex;justify-content:center;padding:12px;align-items:center;min-height:230px}#preview canvas{display:block;max-width:100%;max-height:min(66vh,800px);height:auto;object-fit:contain;cursor:zoom-in}.pane option{background:#22222b}#dims{font-variant-numeric:tabular-nums}
+dialog{background:var(--bg);border:0;border-radius:14px;box-shadow:0 12px 56px #0003;width:min(730px,94vw);color:inherit;padding:22px}dialog::backdrop{background:#16151f99;backdrop-filter:blur(3px)}#filter{margin:14px 0}.results{max-height:53vh;overflow:auto;align-content:start;padding:4px}#zoom{width:min(1500px,97vw);max-height:95vh;background:#14141c;color:white;padding:10px}#zoom img{display:block;width:100%;max-width:none}#closeZoom{position:sticky;top:0;float:right;background:#252531;color:#ffda88;z-index:3}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--sub);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}footer a{color:inherit}button svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}[hidden]{display:none!important}
+@media(max-width:1000px){.board{grid-template-columns:330px minmax(0,1fr)}.pane .bottom{justify-content:center}.caption{display:none}.modes .primary{padding:10px 6px}}
+@media(max-width:780px){main{padding-top:15px}.board{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}h1{font-size:23px}.logo{width:36px;height:36px}.tag{font-size:12px}.tabs button{font-size:12px;padding:5px 9px}header{padding-bottom:12px}#line{font-size:21px;margin:9px 0}.pane>.row{padding:10px 12px}.pane .bottom{justify-content:space-between}.section{margin-top:14px;padding-top:12px}.pane button,.pane select{font-size:13px;padding:7px 10px}#preview{padding:6px;min-height:150px}h2{font-size:20px}.tools{gap:6px}textarea{font-size:16px;min-height:90px}.actions{margin-top:10px}}
+
+#settingsBtn{display:flex;align-items:center;gap:6px;font-size:14px;padding:7px 12px;background:#fffaf0}
+#settingsBtn svg{margin:0}#settingsBtn.configured:after{content:"";width:7px;height:7px;border-radius:50%;background:#49824a}
+#apiDialog{width:min(500px,94vw);padding:24px;max-height:92dvh}
+#apiDialog h2{font-size:24px}#apiClose{font:24px/1 sans-serif;padding:4px 6px;color:var(--sub)}
+#apiForm .field{margin-top:13px}#apiForm label{display:block;font-size:14px;font-weight:650}
+#apiForm input,#provider{background:#fffef9;font-size:15px;width:100%;height:43px;margin-top:5px;border-radius:7px;padding:8px 11px}
+#apiForm input[readonly]{background:#eee8db;color:#605848}
+#apiDialog small{display:block;margin-top:5px}
+#apiLink{color:var(--red);font-size:13px}
+#apiForm .secret{position:relative}#apiKey{padding-right:60px!important}#reveal{position:absolute;right:7px;top:6px;font-size:13px}
+#apiForm .foot{padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap}
+#resetApi{margin-right:auto;font-size:13px}
+#connection{margin:10px 0 12px;font-size:14px;min-height:21px;color:var(--sub);overflow-wrap:anywhere}
+#connection[data-state="bad"]{color:var(--red)}#connection[data-state="ok"]{color:#316339}
+#privacy,#note{display:block;overflow-wrap:anywhere}
+@media(max-width:570px){#stats{display:none}#apiDialog{padding:16px}#apiForm .foot button{font-size:13px;padding:8px 10px}#apiForm .foot #resetApi{padding:2px}#apiDialog .foot{gap:6px}#apiForm input{font-size:16px}#settingsBtn{padding:6px 9px}}
+
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 6px}
+.styles button{display:flex;justify-content:center;align-items:center;padding:10px 0;font-weight:600;font-size:14px;background:#fffaf1}
+.styles button[aria-pressed=true]{background:#ffe6d6;border-color:var(--red);box-shadow:inset 0 0 0 .5px var(--red);color:#a62d1c}
+.styles svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}
+#lifeInfo{margin:10px 0;color:var(--sub);font-size:13px}#lifeInfo button{font-size:13px;padding:2px 6px;margin:0 3px 4px 0;border-radius:5px}
+#tagSelect{flex-shrink:0;font-size:14px;max-width:36%}#filter{min-width:0}
+#found{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 2px}
+#found button{min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 6px;text-align:left;padding:8px 10px}
+#found button span{font-size:12px;grid-column:1/-1;font-weight:400;color:var(--sub);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#deck{width:min(800px,94vw)}#found button:hover span{color:var(--red)}
+@media(max-width:650px){#found{grid-template-columns:repeat(2,minmax(0,1fr))}#deck{padding:14px}#filter{font-size:15px;padding:10px}#tagSelect{padding:9px}#found button{font-size:14px}.styles button{font-size:13px}}
+@media(max-width:360px){.styles svg{display:none}#found{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect fill="#b43421" width="48" height="48" rx="9"/><path fill="#fff0cd" d="M7 14l10 9 7-17 7 17 10-9-5 20H12zM12 37h24v3H12z"/><path fill="#b43421" d="M24 18l4 8-4 5-4-5z"/></svg><h1>尖塔梗大王</h1><span class="caption">杀戮尖塔 Ⅰ ＋ Ⅱ　·　V1.0</span></div><div class="tools"><div class="tag" id="stats"></div><button id="settingsBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>API 设置</button></div></header>
+<div class="board"><div class="editor">
+<div class="row"><h2><span class="step">01</span>今天又怎么了？</h2><small id="counter"></small></div>
+<nav class="tabs" id="samples" aria-label="示例场景"></nav>
+<textarea id="scene" rows="3" maxlength="500" aria-label="输入情景" placeholder="说说你刚才经历了什么……"></textarea>
+<div class="styles" id="styles" role="group" aria-label="玩梗风格">
+<button data-style="faithful" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>精准还原</button>
+<button data-style="wild" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22q-12-3-6-15l3 4Q13 8 11 2q7 4 6 10l3-3q5 11-8 13zM9 18l3-4 3 4"/></svg>抽象发疯</button>
+<button data-style="short" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg>极简暴击</button>
+</div><small id="styleTip">按事情发生的顺序，保留转折和结局。</small>
+<div class="modes"><select aria-label="选牌模式" id="mode"><option value="semantic">本地 AI 语义</option><option value="local">关键词速配</option><option id="remote" value="ai">配置 API…</option><option id="envMode" value="env" hidden disabled>服务端 API</option></select><button class="primary" id="go">生成表情包 ↗</button></div>
+<small id="privacy">本地推理，情景不会上传</small>
+<div class="section"><div class="row"><h2><span class="step">02</span>本局战报</h2><button class="bare" id="again">↻ 换一手</button></div>
+<div id="line" aria-live="polite"></div><div id="hand"></div><div id="lifeInfo" hidden></div>
+<div class="actions" id="edit" hidden><button id="left">← 左移</button><button id="right">右移 →</button><button id="replace">换牌</button><button id="remove">移除</button></div>
+<div class="actions"><button id="add">＋ 从牌库加牌</button><button id="copy">复制梗句</button><button class="bare" id="original" title="载入发掘、狩猎等最初八张牌">原版八连</button></div><p id="note" role="status"></p></div></div>
+<section class="pane"><div class="row"><h2>表情包预览</h2><div class="tools"><small id="count"></small><select id="cols" aria-label="排版列数"><option value="0">自动排版</option><option value="1">一列</option><option value="2">两列</option><option value="3">三列</option><option value="4">四列</option><option value="8">单排</option></select></div></div>
+<div id="preview">正在准备牌面…</div>
+<div class="row bottom"><small id="dims"></small><div class="tools"><button id="copyImg">复制图片</button><button id="jpg">聊天 JPG</button><button class="save" id="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></svg>保存 PNG</button></div></div></section></div>
+<footer><span>也可直接粘贴牌名或「XX了！」梗句 · 点击图片查看大图 · ⌘ / Ctrl + Enter 出牌</span><span>本地模型 BGE-small-zh · 二代 v0.115.0 · 同人作品</span></footer>
+</main>
+<dialog id="apiDialog" aria-labelledby="apiTitle">
+<form id="apiForm" autocomplete="off" novalidate>
+<div class="row"><h2 id="apiTitle">API 设置</h2><button class="bare" id="apiClose" type="button" aria-label="关闭设置">×</button></div>
+<div class="field"><label for="provider">服务商</label>
+<select id="provider"><option value="deepseek">DeepSeek 官方</option><option value="custom">自定义 · OpenAI 兼容</option></select></div>
+<div class="field"><label for="apiBase">API 地址</label><input id="apiBase" type="url" placeholder="https://example.com/v1" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048">
+<small id="baseHelp"></small></div>
+<div class="field"><label for="apiModel">模型名称</label><input id="apiModel" spellcheck="false" autocapitalize="none" maxlength="180" list="modelHints"><datalist id="modelHints"><option value="deepseek-flash"></option><option value="deepseek-v4-pro"></option></datalist></div>
+<div class="field"><div class="row"><label for="apiKey">API Key</label><a id="apiLink" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取密钥 ↗</a></div>
+<div class="secret"><input id="apiKey" type="password" autocomplete="new-password" maxlength="2048" spellcheck="false" autocapitalize="none"><button class="bare" id="reveal" type="button">显示</button></div>
+<small>密钥仅在本标签页保留。测试会发送一条固定样例，可能产生少量费用。</small></div>
+<p id="connection" role="status" aria-live="polite"></p>
+<div class="foot"><button type="button" class="bare" id="resetApi">清除设置</button><button type="button" id="testApi">测试连接</button><button id="saveApi" type="submit" class="primary">保存并启用</button></div>
+</form></dialog>
+<dialog id="deck"><div class="row"><h2 id="deckTitle">添加卡牌</h2><button id="close">关闭</button></div><div class="row"><input id="filter" placeholder="搜牌名或标签，如「月底」" aria-label="搜索牌库"><select id="tagSelect" aria-label="生活场景分类"><option value="">全部场景</option></select></div><p id="total" class="muted"></p><div class="results" id="found"></div></dialog>
+<dialog id="zoom"><button id="closeZoom">关闭大图</button><img alt="完整卡牌表情包" id="large"></dialog>
+<script>
+/*CORE*/
+const {index,rules,faces,tags}=/*DATA*/,names=Object.keys(index),$=id=>document.getElementById(id)
+let style="faithful",hand=[],selected=-1,replacing=false,alt=0,last='',revision=0,surface=null,request=0,busy=false
+const examples={'自助餐':'我今天找到一家好吃自助餐，结果不小心吃多了，差点交押金。','减肥夜宵':'准备减肥，但是晚上又吃了烧烤。','下班前':'下班前，老板突然叫我加班改需求，最后还是改回第一版。','早睡计划':'打算早睡，躺下刷视频，想着再看五分钟，结果天亮了。','发错群':'摸鱼的时候吐槽老板，手滑发错到工作群，想撤回却被发现了，只能装死。'}
+const original='发掘 狩猎 狂宴 疯狂进食 斋戒 潦草急就 逃脱计划 狂乱逃离'.split(' ')
+$('stats').textContent=names.length+' 个牌名'
+function btn(text,action){let b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
+function message(s){$('note').textContent=s}
+function editState(){
+ const info=$('lifeInfo')
+ info.hidden=selected<0;info.replaceChildren()
+ if(selected>=0){
+  info.append('按标签换牌　')
+  const [group,...words]=tags[hand[selected]]
+  for(const w of [group,...words])info.append(btn(w,()=>openDeck(true,w===group?'':w,w===group?group:'')))
+ }
+ $('edit').hidden=selected<0;$('left').disabled=selected===0;$('right').disabled=selected===hand.length-1
+ Array.from($('hand').children).forEach((b,i)=>b.classList.toggle('sel',selected===i))
+}
+function enable(){
+ for(let id of ['png','jpg','copyImg'])$(id).disabled=!surface||busy
+ $('go').disabled=$('again').disabled=busy;$('copy').disabled=!hand.length
+ $('add').disabled=hand.length===8
+}
+async function refresh(){
+ let version=++revision;surface=null;enable()
+ $('count').textContent=hand.length+' 张';$('dims').textContent=''
+ if(!hand.length){$('preview').textContent='请先出牌或手动加牌';return}
+ try{
+ const canvas=await poster(hand.slice(),Number($('cols').value))
+ if(version!==revision)return
+ surface=canvas;canvas.setAttribute('aria-label',format(hand));canvas.setAttribute('role','img')
+ canvas.onclick=()=>{$('large').src=canvas.toDataURL();$('zoom').showModal()}
+ $('preview').replaceChildren(canvas)
+ $('dims').textContent=canvas.width+' × '+canvas.height+' px';enable()
+ }catch(e){if(version===revision){$('preview').textContent=e.message;message('请从完整工程目录打开页面。')}}
+}
+function paint(){
+ $('line').replaceChildren();$('hand').replaceChildren()
+ hand.forEach((n,i)=>{
+  const s=document.createElement('span');s.textContent=format([n]);$('line').append(s)
+  const b=btn(n,()=>{selected=selected===i?-1:i;editState()})
+  let tag=document.createElement('i');tag.textContent=String(i+1).padStart(2,'0');b.prepend(tag)
+  let v=document.createElement('b');v.textContent=index[n]&2?'Ⅱ':'Ⅰ';b.append(v)
+  b.title=faces[n].kind+(faces[n].beta?' · 测试画风':'')+' · 点击编辑';$('hand').append(b)
+ })
+ if(!hand.length)$('line').textContent='还没抽到合适的牌'
+ editState();return refresh()
+}
+function cancel(){request++;activeCall?.abort();busy=false;enable()}
+async function run(again=false){
+ const story=$('scene').value.trim();if(!story)return message('先写一句发生了什么。')
+ alt=again&&story===last?alt+1:0;last=story
+ const id=++request,mode=$('mode').value;busy=true;enable()
+ try{
+ let next,notice=''
+ const manual=readHand(story,names)
+ if(manual&&!again){next=manual;notice='已按指定顺序生成。'}
+ else if(mode==='ai'||mode==='env'){
+  message('正在请求模型选牌……')
+  next=await chooseRemote(mode,story,again?hand:[],style)
+ }else if(mode==='semantic'){
+  message(startAI?'正在按情景选牌……':'首次启动本地 AI，正在读取模型……')
+  try{next=styleHand(story,await semanticPick(story,alt),style,tags,alt)}catch(e){console.error(e);startAI=null;next=fromKeywords(story,names,rules,tags,style,alt);notice='本地 AI 暂不可用，本次改用关键词匹配。'}
+ }else next=fromKeywords(story,names,rules,tags,style,alt)
+ if(id!==request)return
+ if(again&&next.length&&format(next)===format(hand))notice='暂时没有更合适的组合，可以点牌名手动替换。'
+ selected=-1;hand=next
+ message(notice||(hand.length?'点击牌名可换牌、移动或移除。':'试试换个说法，或从牌库添加。'))
+ await paint()
+ }catch(e){if(id===request)message(e.message)}finally{if(id===request){busy=false;enable()}}
+}
+function search(){
+ let q=$('filter').value.trim().toLowerCase()
+ let results=findCards(q,$('tagSelect').value,names,tags,rules)
+ $('total').textContent=results.length?'找到 '+results.length+' 个牌名':'没找到，试试其他关键词'
+ $('found').replaceChildren()
+ for(let n of results){
+  let b=btn(n,()=>{cancel();if(replacing)hand[selected]=n;else if(hand.length<8)hand.push(n)
+   selected=-1;$('deck').close();paint();message('已更新表情包。')})
+  let t=document.createElement('small');t.textContent=['','Ⅰ','Ⅱ','Ⅰ/Ⅱ'][index[n]];b.append(t);const meta=document.createElement('span');const [group,...words]=tags[n];words.sort((a,b)=>Number(b.includes(q))-Number(a.includes(q)));meta.textContent=[group,...words].join(' · ');b.title=meta.textContent;b.append(meta);b.disabled=hand.includes(n);$('found').append(b)
+ }
+}
+const groups=[...new Set(Object.values(tags).map(t=>t[0]))].sort((a,b)=>a.localeCompare(b,'zh'))
+for(const group of groups)$('tagSelect').add(new Option(group,group))
+$('tagSelect').onchange=search
+function openDeck(replace,q='',category=''){cancel();replacing=replace;$('deckTitle').textContent=replace?'替换「'+hand[selected]+'」':'添加卡牌';$('filter').value=q;$('tagSelect').value=category;search();$('found').scrollTop=0;$('deck').showModal();$('filter').focus()}
+function move(d){cancel();let j=selected+d;if(j<0||j>=hand.length)return;[hand[selected],hand[j]]=[hand[j],hand[selected]];selected=j;paint()}
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('remove').onclick=()=>{cancel();hand.splice(selected,1);selected=-1;paint()}
+$('add').onclick=()=>openDeck(false);$('replace').onclick=()=>openDeck(true);$('close').onclick=()=>$('deck').close();$('closeZoom').onclick=()=>$('zoom').close()
+$('filter').oninput=search;$('go').onclick=()=>run();$('again').onclick=()=>run(true);$('cols').onchange=refresh
+$('original').onclick=()=>{cancel();hand=original.slice();selected=-1;$('cols').value=0;paint();message('已载入最初的四列八张拼图。')}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(format(hand));message('梗句已复制。')}catch{let r=document.createRange();r.selectNodeContents($('line'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);message('梗句已选中，按 ⌘C 或 Ctrl+C 复制。')}}
+function fileBlob(jpg){
+ let c=surface
+ if(jpg){
+  const ratio=Math.min(1,1680/Math.max(c.width,c.height))
+  c=document.createElement('canvas');c.width=Math.round(surface.width*ratio);c.height=Math.round(surface.height*ratio)
+  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(surface,0,0,c.width,c.height)
+ }
+ return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('图片编码失败')),jpg?'image/jpeg':'image/png',.94))
+}
+async function save(jpg){
+ try{const a=document.createElement('a');a.download='尖塔梗大王-'+hand[0]+'等'+hand.length+'张.'+(jpg?'jpg':'png')
+ const blob=await fileBlob(jpg);a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);message('已生成 '+(jpg?'聊天 JPG':'高清 PNG')+'，约 '+Math.ceil(blob.size/1024)+' KB。')}catch(e){message(e.message)}
+}
+$('png').onclick=()=>save(false);$('jpg').onclick=()=>save(true)
+$('copyImg').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':fileBlob(false)})]);message('表情包已复制，可以直接粘贴。')}catch{message('浏览器未允许复制图片，请点「保存 PNG」或打开大图。')}}
+$('scene').oninput=()=>{cancel();$('counter').textContent=$('scene').value.length+' / 500';document.querySelectorAll('nav button').forEach(b=>b.className='');message('点击「生成表情包」更新当前图片。')}
+$('scene').onkeydown=e=>{if(!e.isComposing&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!busy)run()}
+
+for(const control of document.querySelectorAll('#styles button')){
+ control.onclick=()=>{
+  if(style===control.dataset.style)return
+  cancel();style=control.dataset.style;alt=0
+  for(const b of document.querySelectorAll('#styles button'))b.setAttribute('aria-pressed',String(b===control))
+  $('styleTip').textContent=STYLES[style].tip
+  if(readHand($('scene').value,names)){message('已指定牌序，风格只影响情景选牌。');return}
+  if(['env','ai'].includes($('mode').value)){message('点击「生成表情包」按新风格请求模型。');return}
+  run()
+ }
+}
+for(const [label,story] of Object.entries(examples)){const b=btn(label,()=>{$('scene').value=story;$('scene').oninput();b.className='active';if(!['env','ai'].includes($('mode').value))run()});$('samples').append(b)}
+$('scene').value=examples['自助餐'];$('scene').oninput();document.querySelector('nav button').className='active'
+last=$('scene').value;hand=pick(last,names,rules);paint();message('点击牌名可换牌、移动或移除。')
+initSettings()
+</script></body></html>

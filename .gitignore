@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+*.sqlite-wal
+*.sqlite-shm
+model/
+playwright-report/
+test-results/

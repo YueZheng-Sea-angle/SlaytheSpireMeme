@@ -1,0 +1,4 @@
+* text=auto
+*.command text eol=lf
+*.sqlite binary
+assets/*.js binary

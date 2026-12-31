@@ -1,0 +1,88 @@
+// Browser transport tests use a fake credential, an intercepted DeepSeek endpoint and a loopback model.
+const {chromium}=require('playwright-core')
+const {pathToFileURL}=require('node:url')
+const {join}=require('node:path')
+const assert=require('node:assert/strict')
+const {spawn}=require('node:child_process')
+const {once}=require('node:events')
+const {createServer}=require('node:http')
+const answer=cards=>JSON.stringify({choices:[{message:{content:JSON.stringify({cards})}}]})
+async function verify(){
+ const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
+ let child,mock,customCalls=[],deepCalls=[],errors=[]
+ try{
+  const p=await b.newPage({viewport:{width:1000,height:810}})
+  p.setDefaultTimeout(8000)
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.route('https://**/*',async route=>{
+   const req=route.request()
+   if(req.url()!=='https://api.deepseek.com/chat/completions'){errors.push('unexpected external request');return route.abort()}
+   if(req.method()==='OPTIONS')return route.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-methods':'POST','access-control-allow-headers':'authorization,content-type'}})
+   const body=req.postDataJSON(),auth=req.headers().authorization
+   deepCalls.push({body,auth})
+   const bad=auth==='Bearer invalid'
+   await route.fulfill({status:bad?401:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:bad?'{}':answer(['内脏切除','狂乱逃离'])})
+  })
+  const wait=()=>p.waitForFunction(()=>typeof surface!=='undefined'&&surface&&!busy)
+  const test=async ok=>{
+   await p.click('#testApi')
+   await p.waitForSelector('#connection[data-state="'+(ok?'ok':'bad')+'"]')
+  }
+  await p.goto(pathToFileURL(join(__dirname,'index.html')).href);await wait()
+  await p.click('#settingsBtn')
+  assert.equal(await p.inputValue('#provider'),'deepseek')
+  assert.equal(await p.inputValue('#apiModel'),'deepseek-flash')
+  assert.equal(await p.inputValue('#apiBase'),'https://api.deepseek.com')
+  assert.equal(await p.getAttribute('#apiKey','type'),'password')
+  await test(false);assert.equal(deepCalls.length,0)
+  await p.fill('#apiKey','invalid');await test(false);assert.match(await p.textContent('#connection'),/401/)
+  await p.fill('#apiKey','test-session-only');await test(true)
+  assert.ok(!JSON.stringify(deepCalls.at(-1)).includes('自助餐'))
+  await p.click('#saveApi');assert.equal(await p.inputValue('#mode'),'ai')
+  await p.click('[data-style=wild]');assert.equal(deepCalls.length,2)
+  await p.click('#go');await wait();assert.equal(await p.textContent('#line'),'内脏切除了！狂乱逃离了！')
+  assert.equal(deepCalls.at(-1).body.model,'deepseek-flash')
+  assert.match(deepCalls.at(-1).body.messages[0].content,/抽象发疯/)
+  assert.equal(deepCalls.at(-1).auth,'Bearer test-session-only')
+  assert.ok(JSON.stringify(deepCalls.at(-1)).includes('自助餐'))
+  assert.ok(!await p.evaluate(()=>JSON.stringify(localStorage).includes('test-session-only')))
+  await p.reload();await wait();assert.equal(await p.inputValue('#mode'),'ai')
+  await p.click('#settingsBtn');await p.selectOption('#provider','custom')
+  assert.equal(await p.inputValue('#apiKey'),'')
+  await p.fill('#apiBase','https://example.org/v1');await p.fill('#apiKey','oldKey')
+  await p.fill('#apiBase','https://example.net/v1');assert.equal(await p.inputValue('#apiKey'),'')
+  await p.click('#resetApi');assert.equal(await p.inputValue('#mode'),'semantic')
+  await p.reload();await wait();assert.equal(await p.inputValue('#mode'),'semantic')
+  assert.equal(deepCalls.length,3)
+  console.log('通过：本地文件 DeepSeek 预设、模拟鉴权与选牌、密钥隔离、重载与清除。')
+  mock=createServer(async(req,res)=>{
+   let raw='';for await(let chunk of req)raw+=chunk
+   customCalls.push({url:req.url,auth:req.headers.authorization,data:JSON.parse(raw)})
+   res.setHeader('content-type','application/json');res.end(answer(['狂宴','发掘']))
+  }).listen(0,'127.0.0.1')
+  await once(mock,'listening')
+  const free=createServer().listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;free.close()
+  child=spawn(process.execPath,['server.mjs'],{cwd:__dirname,env:{...process.env,PORT:String(port),MODEL_URL:'',MODEL_KEY:'',MODEL:'',DEEPSEEK_API_KEY:''}})
+  await once(child.stdout,'data',{signal:AbortSignal.timeout(5000)})
+  await p.goto('http://127.0.0.1:'+port+'/');await wait();await p.waitForFunction(()=>localRelay===true)
+  await p.setViewportSize({width:375,height:710})
+  await p.selectOption('#mode','ai');await p.waitForSelector('#apiDialog[open]')
+  await p.selectOption('#provider','custom')
+  await p.fill('#apiBase','http://127.0.0.1:'+mock.address().port+'/v1/')
+  await p.fill('#apiModel','my-provider-v9');await p.fill('#apiKey','my-custom-key')
+  await test(true);await p.click('#saveApi');await p.click('[data-style=short]');await p.click('#go');await wait()
+  assert.equal(await p.textContent('#line'),'狂宴了！发掘了！')
+  assert.equal(customCalls.length,2)
+  assert.match(customCalls.at(-1).data.messages[0].content,/极简暴击/)
+  for(const item of customCalls){
+   assert.equal(item.url,'/v1/chat/completions');assert.equal(item.auth,'Bearer my-custom-key')
+   assert.equal(item.data.model,'my-provider-v9');assert.equal(item.data.thinking,undefined)
+  }
+  await p.fill('#scene','发掘了！内脏切除了！');await p.click('#go');await wait()
+  assert.equal(customCalls.length,2)
+  assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  assert.deepEqual(errors,[])
+  console.log('通过：本地服务模式下自定义地址、密钥、模型、连通性测试、完整出图、手动牌序与窄屏布局。')
+ }finally{child?.kill();mock?.close();await b.close()}
+}
+verify().catch(e=>{console.error(e);process.exitCode=1})
